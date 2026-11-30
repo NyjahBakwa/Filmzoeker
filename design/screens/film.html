@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filmzoeker – Interstellar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Filmzoeker</a>
+      <nav class="hoofdmenu" aria-label="Hoofdmenu">
+        <a href="index.html">Zoeken</a>
+        <a href="watchlist.html">Watchlist (3)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 20px">
+    <nav aria-label="Kruimelpad" class="klein grijs" style="margin-bottom: 32px">
+      <a href="index.html">Zoeken</a> › <a href="zoeken.html">Resultaten</a> › <span aria-current="page">Interstellar</span>
+    </nav>
+
+    <!-- In de app: TMDB /movie/{id}?append_to_response=credits,videos,watch/providers,recommendations -->
+    <div class="film-boven">
+      <div class="poster">Poster</div>
+      <div class="film-info">
+        <h1 style="font-size: 36px; margin: 0">Interstellar</h1>
+        <p class="grijs" style="margin: 4px 0 16px">2014 · 2 u 49 min · Sciencefiction, drama, avontuur</p>
+        <p style="font-size: 18px; margin: 0"><strong>★ 8,4</strong> <span class="grijs">/ 10 op TMDB</span></p>
+        <div class="knoppen">
+          <button type="button" class="knop knop-rand knop-groot" aria-pressed="false">+ Toevoegen aan watchlist</button>
+          <a href="#" class="knop knop-neutraal knop-groot">Trailer bekijken</a>
+        </div>
+
+        <h2>Verhaal</h2>
+        <p style="margin: 0; max-width: 640px">De aarde wordt langzaam onleefbaar. Een groep astronauten reist door een wormgat bij Saturnus om een nieuwe planeet te vinden waar de mensheid verder kan leven.</p>
+
+        <h2>Gegevens</h2>
+        <dl class="gegevens" style="gap: 4px 20px">
+          <dt>Regie</dt><dd>Christopher Nolan</dd>
+          <dt>Taal</dt><dd>Engels</dd>
+          <dt>Kijken in NL</dt><dd>Streamen: [streamingdienst] · Huren: [winkel]</dd>
+        </dl>
+
+        <h2>Cast</h2>
+        <ul style="margin: 0; padding-left: 20px">
+          <li>Matthew McConaughey <span class="grijs">als Cooper</span></li>
+          <li>Anne Hathaway <span class="grijs">als Brand</span></li>
+          <li>Jessica Chastain <span class="grijs">als Murph</span></li>
+          <li>Michael Caine <span class="grijs">als professor Brand</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section aria-labelledby="vergelijkbaar" style="border-top: 1px solid var(--lijn); padding-top: 24px; margin-top: 32px">
+      <h2 id="vergelijkbaar" style="font-size: 20px">Vergelijkbare films</h2>
+      <div class="filmgrid filmgrid-klein">
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Gravity</a></h3><p class="grijs">2013</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">The Martian</a></h3><p class="grijs">2015</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Arrival</a></h3><p class="grijs">2016</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Ad Astra</a></h3><p class="grijs">2019</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Contact</a></h3><p class="grijs">1997</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Moon</a></h3><p class="grijs">2009</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Filmgegevens via TMDB. Deze app wordt niet ondersteund of gecertificeerd door TMDB.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filmzoeker – Zoeken met AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Filmzoeker</a>
+      <nav class="hoofdmenu" aria-label="Hoofdmenu">
+        <a href="index.html" aria-current="page">Zoeken</a>
+        <a href="watchlist.html">Watchlist (3)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container smal" style="padding-top: 24px">
+    <form action="ai-zoeken.html" class="veld" style="margin-bottom: 28px">
+      <label for="vraag">Wat wil je zien?</label>
+      <div class="zoekbalk">
+        <input id="vraag" type="search" name="vraag" value="een spannende film over de ruimte uit de jaren 90">
+        <button type="submit" class="knop knop-groot">Zoeken</button>
+      </div>
+      <p class="klein grijs" style="margin: 0">Liever op titel? <a href="zoeken.html">Zoek op titel</a></p>
+    </form>
+
+    <!-- Wat de AI uit de zin heeft gehaald. Komt uit /api/ai-zoeken -->
+    <section class="begrepen" aria-labelledby="begrepen">
+      <h2 id="begrepen">Zo heb ik je vraag begrepen</h2>
+      <dl class="gegevens">
+        <dt>Genre</dt><dd>Sciencefiction, thriller</dd>
+        <dt>Periode</dt><dd>1990 – 1999</dd>
+        <dt>Onderwerp</dt><dd>ruimte, ruimtevaart</dd>
+        <dt>Sfeer</dt><dd>spannend</dd>
+      </dl>
+      <p class="klein grijs" style="margin: 10px 0 0">Klopt dit niet? Pas je zin aan en zoek opnieuw.</p>
+    </section>
+
+    <section aria-labelledby="ai-resultaten" style="margin-top: 0">
+      <h2 id="ai-resultaten" style="font-size: 18px; font-weight: 400; margin-bottom: 8px"><strong>5 films</strong> die passen bij je omschrijving</h2>
+      <ol class="ai-lijst">
+        <li>
+          <a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a>
+          <div class="info">
+            <h3><a href="film.html" style="color: var(--tekst)">Apollo 13</a> <span class="grijs" style="font-weight: 400">(1995)</span></h3>
+            <p class="klein grijs" style="margin: 0">Drama, historisch · 2 u 20 min · ★ 7,4</p>
+            <p style="margin: 6px 0 0"><strong>Waarom deze film?</strong> Waargebeurd verhaal over een ruimtemissie die misgaat. De spanning blijft tot het einde.</p>
+          </div>
+          <button type="button" class="knop" aria-pressed="true">Op je watchlist</button>
+        </li>
+        <li>
+          <a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a>
+          <div class="info">
+            <h3><a href="film.html" style="color: var(--tekst)">Contact</a> <span class="grijs" style="font-weight: 400">(1997)</span></h3>
+            <p class="klein grijs" style="margin: 0">Sciencefiction, drama · 2 u 30 min · ★ 7,4</p>
+            <p style="margin: 6px 0 0"><strong>Waarom deze film?</strong> Een wetenschapper vangt een signaal uit de ruimte op. Meer mysterie dan actie.</p>
+          </div>
+          <button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button>
+        </li>
+        <li>
+          <a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a>
+          <div class="info">
+            <h3><a href="film.html" style="color: var(--tekst)">Armageddon</a> <span class="grijs" style="font-weight: 400">(1998)</span></h3>
+            <p class="klein grijs" style="margin: 0">Actie, sciencefiction · 2 u 31 min · ★ 6,8</p>
+            <p style="margin: 6px 0 0"><strong>Waarom deze film?</strong> Een boorploeg moet een planetoïde stoppen voordat die de aarde raakt. Veel tempo en actie.</p>
+          </div>
+          <button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button>
+        </li>
+        <li>
+          <a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a>
+          <div class="info">
+            <h3><a href="film.html" style="color: var(--tekst)">Event Horizon</a> <span class="grijs" style="font-weight: 400">(1997)</span></h3>
+            <p class="klein grijs" style="margin: 0">Horror, sciencefiction · 1 u 36 min · ★ 6,7</p>
+            <p style="margin: 6px 0 0"><strong>Waarom deze film?</strong> Een reddingsmissie naar een verdwenen ruimteschip. Spannend met een flinke dosis horror.</p>
+          </div>
+          <button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button>
+        </li>
+        <li>
+          <a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a>
+          <div class="info">
+            <h3><a href="film.html" style="color: var(--tekst)">Lost in Space</a> <span class="grijs" style="font-weight: 400">(1998)</span></h3>
+            <p class="klein grijs" style="margin: 0">Avontuur, sciencefiction · 2 u 10 min · ★ 5,3</p>
+            <p style="margin: 6px 0 0"><strong>Waarom deze film?</strong> Een gezin raakt verdwaald in de ruimte. Lichter en geschikter om met jongere kijkers te zien.</p>
+          </div>
+          <button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button>
+        </li>
+      </ol>
+      <div style="border-top: 1px solid var(--lijn); padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <button type="button" class="knop knop-neutraal">Meer films zoals deze</button>
+        <p class="klein grijs" style="margin: 0">De uitleg is gemaakt door AI en kan fouten bevatten.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Filmgegevens via TMDB. Deze app wordt niet ondersteund of gecertificeerd door TMDB.</div>
+  </footer>
+</body>
+</html>

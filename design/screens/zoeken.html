@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filmzoeker – Zoekresultaten</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Filmzoeker</a>
+      <nav class="hoofdmenu" aria-label="Hoofdmenu">
+        <a href="index.html" aria-current="page">Zoeken</a>
+        <a href="watchlist.html">Watchlist (3)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 24px">
+    <form action="zoeken.html" class="veld" style="max-width: 720px; margin-bottom: 24px">
+      <label for="zoekveld">Filmtitel</label>
+      <div class="zoekbalk">
+        <input id="zoekveld" type="search" name="q" value="star">
+        <button type="submit" class="knop knop-groot">Zoeken</button>
+      </div>
+      <p class="klein grijs" style="margin: 0">Weet je de titel niet? <a href="ai-zoeken.html">Beschrijf wat je zoekt met AI</a></p>
+    </form>
+
+    <button type="button" class="knop knop-neutraal alleen-mobiel" aria-expanded="false" style="margin-bottom: 16px">Filters (1)</button>
+    <div class="met-filters">
+      <!-- Op mobiel: filters verborgen achter een knop 'Filters' -->
+      <aside class="filters" aria-labelledby="filters-kop">
+        <form>
+          <h2 id="filters-kop" style="font-size: 18px">Filters</h2>
+          <fieldset>
+            <legend style="padding: 0">Genre</legend>
+            <label class="keuze"><input type="checkbox"> Actie</label>
+            <label class="keuze"><input type="checkbox"> Avontuur</label>
+            <label class="keuze"><input type="checkbox"> Drama</label>
+            <label class="keuze"><input type="checkbox"> Fantasy</label>
+            <label class="keuze"><input type="checkbox"> Komedie</label>
+            <label class="keuze"><input type="checkbox" checked> Sciencefiction</label>
+            <label class="keuze"><input type="checkbox"> Thriller</label>
+          </fieldset>
+          <fieldset style="display: flex; gap: 12px">
+            <legend style="padding: 0">Jaar</legend>
+            <label class="klein" style="flex: 1">Van <input type="number" placeholder="1950"></label>
+            <label class="klein" style="flex: 1">Tot <input type="number" placeholder="2026"></label>
+          </fieldset>
+          <div class="veld">
+            <label for="score">Minimale score</label>
+            <select id="score"><option>Alle scores</option><option>6 of hoger</option><option>7 of hoger</option><option>8 of hoger</option></select>
+          </div>
+          <div class="veld">
+            <label for="sorteer">Sorteren op</label>
+            <select id="sorteer"><option>Beste match</option><option>Populariteit</option><option>Nieuwste eerst</option><option>Hoogste score</option></select>
+          </div>
+          <button type="submit" class="knop">Toepassen</button>
+          <button type="reset" class="tekstknop">Wis filters</button>
+        </form>
+      </aside>
+
+      <section class="resultaten" aria-labelledby="resultaten-kop">
+        <h2 id="resultaten-kop" style="font-size: 18px; font-weight: 400"><strong>8 resultaten</strong> voor “star”</h2>
+        <!-- In de app: TMDB /search/movie?query=star&language=nl-NL -->
+        <div class="filmgrid filmgrid-breed">
+          <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Star Wars</a></h3><p class="grijs">1977 · Sciencefiction</p><p>★ 8,2 <span class="grijs">/ 10</span></p><button type="button" class="knop" aria-pressed="true">Op je watchlist</button></article>
+          <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Star Trek</a></h3><p class="grijs">2009 · Sciencefiction</p><p>★ 7,4 <span class="grijs">/ 10</span></p><button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button></article>
+          <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">A Star Is Born</a></h3><p class="grijs">2018 · Drama</p><p>★ 7,5 <span class="grijs">/ 10</span></p><button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button></article>
+          <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Stardust</a></h3><p class="grijs">2007 · Fantasy</p><p>★ 7,2 <span class="grijs">/ 10</span></p><button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button></article>
+          <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Star Wars: The Force Awakens</a></h3><p class="grijs">2015 · Sciencefiction</p><p>★ 7,3 <span class="grijs">/ 10</span></p><button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button></article>
+          <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Rogue One: A Star Wars Story</a></h3><p class="grijs">2016 · Sciencefiction</p><p>★ 7,5 <span class="grijs">/ 10</span></p><button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button></article>
+          <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Starship Troopers</a></h3><p class="grijs">1997 · Sciencefiction</p><p>★ 6,9 <span class="grijs">/ 10</span></p><button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button></article>
+          <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Star Trek Into Darkness</a></h3><p class="grijs">2013 · Sciencefiction</p><p>★ 7,3 <span class="grijs">/ 10</span></p><button type="button" class="knop knop-rand" aria-pressed="false">+ Watchlist</button></article>
+        </div>
+        <nav class="paginering" aria-label="Paginering">
+          <span class="grijs">Vorige</span>
+          <span aria-current="page">1</span>
+          <a href="zoeken.html">2</a>
+          <a href="zoeken.html">3</a>
+          <a href="zoeken.html">Volgende</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">Filmgegevens via TMDB. Deze app wordt niet ondersteund of gecertificeerd door TMDB.</div>
+  </footer>
+</body>
+</html>

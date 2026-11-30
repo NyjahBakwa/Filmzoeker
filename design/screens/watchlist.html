@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filmzoeker – Watchlist</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Filmzoeker</a>
+      <nav class="hoofdmenu" aria-label="Hoofdmenu">
+        <a href="index.html">Zoeken</a>
+        <a href="watchlist.html" aria-current="page">Watchlist (3)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Mijn watchlist</h1>
+    <p class="grijs" style="margin: 0 0 20px">3 films · 1 gezien · opgeslagen in deze browser</p>
+
+    <!-- In de app: lijst staat in localStorage onder de sleutel 'watchlist' -->
+    <div class="tabel-box">
+      <table>
+        <thead>
+          <tr><th scope="col">Film</th><th scope="col">Jaar</th><th scope="col">Duur</th><th scope="col">Gezien</th><th scope="col"><span class="sr-only">Acties</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="film-cel"><div class="mini-poster" aria-hidden="true"></div><a href="film.html" style="font-weight: 600; color: var(--tekst)">Interstellar</a></div></td>
+            <td>2014</td><td>2 u 49 min</td>
+            <td><label class="keuze"><input type="checkbox" checked> Gezien</label></td>
+            <td style="text-align: right"><button type="button" class="knop knop-neutraal" style="font-weight: 400">Verwijderen</button></td>
+          </tr>
+          <tr>
+            <td><div class="film-cel"><div class="mini-poster" aria-hidden="true"></div><a href="film.html" style="font-weight: 600; color: var(--tekst)">Arrival</a></div></td>
+            <td>2016</td><td>1 u 56 min</td>
+            <td><label class="keuze"><input type="checkbox"> Gezien</label></td>
+            <td style="text-align: right"><button type="button" class="knop knop-neutraal" style="font-weight: 400">Verwijderen</button></td>
+          </tr>
+          <tr>
+            <td><div class="film-cel"><div class="mini-poster" aria-hidden="true"></div><a href="film.html" style="font-weight: 600; color: var(--tekst)">Apollo 13</a></div></td>
+            <td>1995</td><td>2 u 20 min</td>
+            <td><label class="keuze"><input type="checkbox"> Gezien</label></td>
+            <td style="text-align: right"><button type="button" class="knop knop-neutraal" style="font-weight: 400">Verwijderen</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Lege staat: tonen als er geen films in de watchlist staan -->
+    <div class="leeg" style="margin-top: 40px">
+      <h2 style="font-size: 20px; margin-bottom: 8px">Je watchlist is leeg</h2>
+      <p class="grijs" style="margin: 0 0 12px">Klik bij een film op “+ Watchlist” om hem hier te bewaren.</p>
+      <a href="index.html" class="knop">Films zoeken</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">Filmgegevens via TMDB. Deze app wordt niet ondersteund of gecertificeerd door TMDB.</div>
+  </footer>
+</body>
+</html>

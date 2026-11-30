@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filmzoeker – Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="logo">Filmzoeker</a>
+      <nav class="hoofdmenu" aria-label="Hoofdmenu">
+        <a href="index.html" aria-current="page">Zoeken</a>
+        <a href="watchlist.html">Watchlist (3)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="max-width: 720px">
+      <h1>Zoek een film</h1>
+      <p class="intro">Zoek op titel, of beschrijf in je eigen woorden waar je zin in hebt.</p>
+
+      <!-- In de app: 'Op titel' gaat naar /zoeken?q=..., 'Met AI' naar /ai?vraag=... -->
+      <form action="ai-zoeken.html">
+        <fieldset class="naast-elkaar">
+          <legend>Hoe wil je zoeken?</legend>
+          <label class="keuze"><input type="radio" name="modus" value="titel"> Op titel</label>
+          <label class="keuze"><input type="radio" name="modus" value="ai" checked> Beschrijven met AI</label>
+        </fieldset>
+
+        <div class="veld">
+          <!-- Label en placeholder wisselen mee met de keuze hierboven:
+               titel → 'Filmtitel' / 'Bijv. Interstellar' -->
+          <label for="zoekveld">Wat wil je zien?</label>
+          <div class="zoekbalk">
+            <input id="zoekveld" type="search" name="q" placeholder="Bijv. een spannende film over de ruimte uit de jaren 90">
+            <button type="submit" class="knop knop-groot">Zoeken</button>
+          </div>
+          <p class="klein grijs" style="margin: 0">De AI zet je zin om in filters (genre, periode, onderwerp) en zoekt daarmee in TMDB.</p>
+        </div>
+      </form>
+
+      <!-- Alleen zichtbaar bij 'Beschrijven met AI' -->
+      <p style="margin: 0 0 4px; font-weight: 600">Probeer bijvoorbeeld:</p>
+      <ul style="margin: 0; padding-left: 20px">
+        <li><a href="ai-zoeken.html">een spannende film over de ruimte uit de jaren 90</a></li>
+        <li><a href="ai-zoeken.html">iets grappigs voor een filmavond met vrienden</a></li>
+        <li><a href="ai-zoeken.html">een animatiefilm korter dan 90 minuten</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="populair">
+      <h2 id="populair">Populair deze week</h2>
+      <!-- In de app: TMDB /trending/movie/week -->
+      <div class="filmgrid">
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Interstellar</a></h3><p class="grijs">2014</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Inception</a></h3><p class="grijs">2010</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Dune</a></h3><p class="grijs">2021</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Arrival</a></h3><p class="grijs">2016</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">The Martian</a></h3><p class="grijs">2015</p></article>
+        <article class="filmkaart"><a href="film.html" class="poster" aria-hidden="true" tabindex="-1">Poster</a><h3><a href="film.html">Spider-Man: Into the Spider-Verse</a></h3><p class="grijs">2018</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Filmgegevens via TMDB. Deze app wordt niet ondersteund of gecertificeerd door TMDB.</div>
+  </footer>
+</body>
+</html>
