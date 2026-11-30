@@ -1,0 +1,46 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export default function Header() {
+  const pad = usePathname();
+  const opHome = pad === "/";
+
+  return (
+    <header className="site-header">
+      <div className="container">
+        <Link href="/" className="logo">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" />
+          </svg>
+          Filmzoeker
+        </Link>
+
+        <nav className="hoofdmenu" aria-label="Hoofdmenu">
+          <Link href="/" aria-current={opHome ? "page" : undefined}>
+            Ontdekken
+          </Link>
+          {/* Het aantal films komt erbij in stap 5 (watchlist) */}
+          <Link href="/watchlist" aria-current={pad.startsWith("/watchlist") ? "page" : undefined}>
+            Watchlist
+          </Link>
+        </nav>
+
+        {/* Op de homepagina staat het grote zoekformulier al, dus daar laten we deze weg */}
+        {!opHome && (
+          <form action="/zoeken" role="search" className="header-zoek">
+            <input type="search" name="q" placeholder="Zoek een film…" aria-label="Zoek een film" required />
+            <button type="submit" aria-label="Zoeken">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+              </svg>
+            </button>
+          </form>
+        )}
+      </div>
+    </header>
+  );
+}
