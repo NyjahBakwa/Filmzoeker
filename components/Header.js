@@ -14,7 +14,7 @@ export function HeaderInhoud({ pad = "" }) {
   const aantal = useWatchlist()?.length ?? 0;
   const opHome = pad === "/";
   // Op home en de zoekpagina staat al een groot zoekformulier
-  const zoekbalkTonen = !opHome && !pad.startsWith("/zoeken");
+  const zoekbalkTonen = !opHome && !pad.startsWith("/zoeken") && !pad.startsWith("/ai");
 
   return (
     <header className="site-header">
