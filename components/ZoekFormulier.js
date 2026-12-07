@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 const VOORBEELDEN = [
   "een spannende film over de ruimte uit de jaren 90",
@@ -9,9 +10,15 @@ const VOORBEELDEN = [
   "een animatiefilm korter dan 90 minuten",
 ];
 
-export default function ZoekFormulier() {
+// Leest ?modus=ai uit de url, zodat een link meteen de AI-zoekfunctie kan openen
+export function ZoekFormulierUitUrl() {
+  const modus = useSearchParams().get("modus") === "ai" ? "ai" : "titel";
+  return <ZoekFormulier key={modus} startModus={modus} />;
+}
+
+export default function ZoekFormulier({ startModus = "titel" }) {
   // "titel" = zoeken op filmtitel, "ai" = beschrijven met AI
-  const [modus, setModus] = useState("titel");
+  const [modus, setModus] = useState(startModus);
   const isAi = modus === "ai";
 
   return (

@@ -17,6 +17,7 @@ export default function Footer() {
         <nav aria-labelledby="footer-ontdekken">
           <h2 id="footer-ontdekken">Ontdekken</h2>
           <ul>
+            <li><Link href="/zoeken">Alle films</Link></li>
             <li><Link href="/#trending">Trending</Link></li>
             <li><Link href="/#bioscoop">Nu in de bioscoop</Link></li>
             <li><Link href="/#best-beoordeeld">Best beoordeeld</Link></li>

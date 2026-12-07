@@ -1,4 +1,5 @@
-import Header from "@/components/Header";
+import { Suspense } from "react";
+import Header, { HeaderInhoud } from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
@@ -14,7 +15,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="nl">
       <body>
-        <Header />
+        {/* Bij pagina's zoals /film/123 is het adres pas bekend tijdens het bezoek */}
+        <Suspense fallback={<HeaderInhoud />}>
+          <Header />
+        </Suspense>
         {children}
         <Footer />
       </body>

@@ -131,7 +131,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
 .knop-neutraal { background: var(--vlak); color: var(--tekst); border-color: var(--lijn); }
 .knop-neutraal:hover { background: var(--vlak-hover); border-color: var(--lijn); color: var(--tekst); }
 .knop[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-.tekstknop { background: none; border: 0; color: var(--accent-tekst); text-decoration: underline; min-height: 44px; cursor: pointer; }
+.tekstknop { display: inline-flex; align-items: center; background: none; border: 0; padding: 0; color: var(--accent-tekst); text-decoration: underline; min-height: 44px; cursor: pointer; }
 
 /* ---------- Secties op de homepagina ---------- */
 .zoekblok { max-width: 760px; padding: 24px 0 8px; }
@@ -166,7 +166,7 @@ legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
 .filmkaart { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .filmkaart h3 {
   font-size: 15px; margin-top: 10px; line-height: 1.35;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-clamp: 2; overflow: hidden;
 }
 .filmkaart h3 a { text-decoration: none; }
 .filmkaart h3 a:hover { text-decoration: underline; }
@@ -177,9 +177,32 @@ legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
 .leeg { border: 1px dashed var(--lijn); border-radius: var(--rond); padding: 28px; background: var(--vlak); }
 
 /* ---------- Zoekresultaten (stap 3) ---------- */
+.resultaten-kop { font-size: 28px; margin: 8px 0 4px; }
+.melding { font-size: 14px; color: var(--grijs); background: var(--vlak); border-radius: var(--rond); padding: 10px 14px; margin: 0 0 20px; }
 .met-filters { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
-.filters { flex: 1 1 220px; }
-.filters .keuze { min-height: 36px; font-weight: 400; }
+.filters { flex: 0 1 260px; }
+.filters-kop { font-size: 18px; margin-bottom: 12px; }
+.filters-mobiel { display: none; width: 100%; }
+.filters-mobiel summary { list-style: none; }
+.filters-mobiel summary::-webkit-details-marker { display: none; }
+.filters-mobiel[open] summary { margin-bottom: 16px; }
+.filter-formulier { display: flex; flex-direction: column; gap: 8px; }
+.filter-formulier legend { font-size: 15px; }
+.filter-knoppen { display: flex; align-items: center; gap: 16px; }
+.naast-elkaar-smal { display: flex; gap: 12px; }
+.naast-elkaar-smal .veld { flex: 1; margin-bottom: 0; }
+
+/* Genres als knopjes die je aan en uit zet (het zijn gewone checkboxen) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--lijn); border-radius: 999px; cursor: pointer;
+  color: var(--grijs); font-size: 14px; font-weight: 600;
+}
+.chip:hover { color: var(--tekst); border-color: var(--grijs); }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip:has(input:checked) { background: var(--tekst); border-color: var(--tekst); color: var(--achtergrond); }
+.chip:has(input:focus-visible) { outline: 2px solid var(--accent-tekst); outline-offset: 2px; }
 .resultaten { flex: 999 1 560px; min-width: 0; }
 .resultaten .filmgrid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .paginering { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
@@ -198,11 +221,49 @@ dl.gegevens dd { margin: 0; }
 .ai-lijst .info { flex: 1 1 0; min-width: 0; }
 
 /* ---------- Filmdetail (stap 4) ---------- */
-.film-boven { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
-.film-boven > .poster { flex: 0 1 300px; max-width: 100%; }
+.film-boven { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-bottom: 56px; }
+.film-poster { flex: 0 1 300px; max-width: 100%; }
 .film-info { flex: 999 1 480px; min-width: 0; }
-.film-info h2 { font-size: 20px; margin: 24px 0 4px; }
-.knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.film-info h2 { font-size: 20px; margin: 32px 0 8px; }
+.film-titel { font-size: 44px; margin: 0 0 4px; }
+.film-meta { color: var(--grijs); margin: 8px 0 0; }
+.film-score { margin: 12px 0 0; font-size: 18px; }
+.ster { color: var(--ster); }
+.tagline { font-style: italic; color: var(--grijs); margin: 16px 0 0; }
+.knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+.knop:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Trailer in een venster */
+.trailer-venster {
+  width: min(960px, 94vw); padding: 0; border: 1px solid var(--lijn); border-radius: 8px;
+  background: #000000; color: var(--tekst);
+}
+.trailer-venster::backdrop { background: rgba(0, 0, 0, 0.85); }
+.trailer-kop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; background: var(--vlak); }
+.trailer-kop p { margin: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trailer-video { aspect-ratio: 16 / 9; }
+.trailer-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Kijken in Nederland */
+.kijk-opties { display: flex; flex-direction: column; gap: 16px; }
+.kijk-groep h3 { font-size: 13px; color: var(--grijs); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.aanbieders { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.aanbieder {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px;
+  background: var(--vlak); border: 1px solid var(--lijn); border-radius: var(--rond); font-size: 14px; font-weight: 600;
+}
+.aanbieder img, .aanbieder-leeg { width: 36px; height: 36px; border-radius: 6px; }
+.aanbieder-leeg { display: inline-block; background: var(--vlak-hover); }
+
+/* Cast */
+.castgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 18px; }
+.cast-foto {
+  position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: var(--rond); background: var(--vlak);
+  display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; color: var(--grijs);
+}
+.cast-foto img { object-fit: cover; }
+.castkaart p { margin: 0; }
+.castkaart .cast-naam { margin-top: 10px; font-weight: 600; font-size: 15px; }
 
 /* ---------- Watchlist (stap 5) ---------- */
 .tabel-box { overflow-x: auto; border: 1px solid var(--lijn); border-radius: var(--rond); }
@@ -215,7 +276,12 @@ td { padding: 10px 16px; border-bottom: 1px solid var(--lijn); }
 
 /* ---------- Kleinere schermen ---------- */
 @media (max-width: 1000px) {
-  .filmgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .filmgrid, .castgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  /* Filters onder een knop in plaats van in de zijbalk */
+  .filters { display: none; }
+  .filters-mobiel { display: block; }
 }
 @media (max-width: 640px) {
   .container { padding-left: 16px; padding-right: 16px; }
@@ -226,7 +292,10 @@ td { padding: 10px 16px; border-bottom: 1px solid var(--lijn); }
   .logo { font-size: 20px; }
   .hoofdmenu { margin-left: auto; gap: 16px; }
   .header-zoek { flex-basis: 100%; margin: 0 0 4px; }
-  .filmgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+  .filmgrid, .castgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+  .film-boven { gap: 24px; }
+  .film-poster { flex-basis: 200px; margin: 0 auto; }
+  .film-titel { font-size: 30px; }
   .filmkaart h3 { font-size: 14px; }
   .score { font-size: 12px; top: 6px; left: 6px; }
   .zoekbalk .knop, .knoppen .knop { width: 100%; }

@@ -3,9 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// Leest het huidige adres, zodat het menu weet welke pagina actief is
 export default function Header() {
-  const pad = usePathname();
+  return <HeaderInhoud pad={usePathname()} />;
+}
+
+// De header zelf. Zonder "pad" (tijdens het laden) is er nog geen pagina actief.
+export function HeaderInhoud({ pad = "" }) {
   const opHome = pad === "/";
+  // Op home en de zoekpagina staat al een groot zoekformulier
+  const zoekbalkTonen = !opHome && !pad.startsWith("/zoeken");
 
   return (
     <header className="site-header">
@@ -28,8 +35,7 @@ export default function Header() {
           </Link>
         </nav>
 
-        {/* Op de homepagina staat het grote zoekformulier al, dus daar laten we deze weg */}
-        {!opHome && (
+        {zoekbalkTonen && (
           <form action="/zoeken" role="search" className="header-zoek">
             <input type="search" name="q" placeholder="Zoek een film…" aria-label="Zoek een film" required />
             <button type="submit" aria-label="Zoeken">
