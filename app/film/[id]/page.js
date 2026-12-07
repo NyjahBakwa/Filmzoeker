@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Poster from "@/components/Poster";
 import TrailerKnop from "@/components/TrailerKnop";
+import WatchlistKnop from "@/components/WatchlistKnop";
 import KijkOpties from "@/components/KijkOpties";
 import CastLijst from "@/components/CastLijst";
 import FilmRij from "@/components/FilmRij";
 import Foutmelding from "@/components/Foutmelding";
+import { FilmDetailSkelet } from "@/components/Skelet";
 import { getFilm } from "@/lib/tmdb";
 
 // De titel van het tabblad, bijv. "Interstellar – Filmzoeker"
@@ -61,6 +63,8 @@ async function FilmInhoud({ params }) {
 
           <div className="knoppen">
             <TrailerKnop trailer={film.trailer} titel={film.titel} />
+            {/* Alleen de velden die de watchlist bewaart, niet de hele film */}
+            <WatchlistKnop film={{ id: film.id, titel: film.titel, jaar: film.jaar, posterPad: film.posterPad, score: film.score }} />
           </div>
 
           <h2>Verhaal</h2>
@@ -111,13 +115,9 @@ async function FilmInhoud({ params }) {
 // Wat je ziet terwijl de film laadt
 function Laden() {
   return (
-    <div className="film-boven" aria-busy="true">
-      <div className="film-poster">
-        <div className="poster" />
-      </div>
-      <div className="film-info">
-        <p role="status" className="grijs">Film laden…</p>
-      </div>
+    <div aria-busy="true">
+      <p role="status" className="sr-only">Film laden…</p>
+      <FilmDetailSkelet />
     </div>
   );
 }
