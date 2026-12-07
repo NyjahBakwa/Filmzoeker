@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useWatchlist } from "@/lib/watchlist";
 
 // Leest het huidige adres, zodat het menu weet welke pagina actief is
 export default function Header() {
@@ -10,6 +11,7 @@ export default function Header() {
 
 // De header zelf. Zonder "pad" (tijdens het laden) is er nog geen pagina actief.
 export function HeaderInhoud({ pad = "" }) {
+  const aantal = useWatchlist()?.length ?? 0;
   const opHome = pad === "/";
   // Op home en de zoekpagina staat al een groot zoekformulier
   const zoekbalkTonen = !opHome && !pad.startsWith("/zoeken");
@@ -29,9 +31,14 @@ export function HeaderInhoud({ pad = "" }) {
           <Link href="/" aria-current={opHome ? "page" : undefined}>
             Ontdekken
           </Link>
-          {/* Het aantal films komt erbij in stap 5 (watchlist) */}
           <Link href="/watchlist" aria-current={pad.startsWith("/watchlist") ? "page" : undefined}>
             Watchlist
+            {aantal > 0 && (
+              <span className="teller">
+                {aantal}
+                <span className="sr-only"> films</span>
+              </span>
+            )}
           </Link>
         </nav>
 
