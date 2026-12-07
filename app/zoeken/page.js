@@ -3,6 +3,7 @@ import Link from "next/link";
 import FilmKaart from "@/components/FilmKaart";
 import Foutmelding from "@/components/Foutmelding";
 import Paginering from "@/components/Paginering";
+import { FilmRasterSkelet } from "@/components/Skelet";
 import FilterFormulier from "@/components/FilterFormulier";
 import { zoekOpTitel, ontdekFilms, getGenres } from "@/lib/tmdb";
 import { leesFilters, aantalFilters, filterFilms, sorteerFilms, PER_PAGINA } from "@/lib/filters";
@@ -126,11 +127,7 @@ function Laden() {
   return (
     <div aria-busy="true">
       <p role="status" className="grijs">Films zoeken…</p>
-      <div className="filmgrid">
-        {Array.from({ length: 12 }, (_, i) => (
-          <div key={i} className="poster" />
-        ))}
-      </div>
+      <FilmRasterSkelet aantal={12} />
     </div>
   );
 }

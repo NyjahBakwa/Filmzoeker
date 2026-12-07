@@ -232,9 +232,16 @@ dl.gegevens { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16
 dl.gegevens dt { font-weight: 600; color: var(--grijs); }
 dl.gegevens dd { margin: 0; }
 .ai-lijst { list-style: none; margin: 0; padding: 0; }
-.ai-lijst li { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--lijn); }
-.ai-lijst .poster { flex: 0 0 80px; height: 120px; font-size: 12px; }
+.ai-lijst li { display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid var(--lijn); }
+.ai-lijst .poster-wrap { flex: 0 0 96px; }
+.ai-lijst .poster { font-size: 12px; }
+.ai-lijst .bewaar-knop { width: 32px; height: 32px; top: 4px; right: 4px; }
 .ai-lijst .info { flex: 1 1 0; min-width: 0; }
+.ai-lijst h3 a { text-decoration: none; }
+.ai-lijst h3 a:hover { text-decoration: underline; }
+.ai-voet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--lijn); padding-top: 16px; }
+.voorbeelden { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.voorbeelden a { color: var(--accent-tekst); }
 
 /* ---------- Filmdetail (stap 4) ---------- */
 .film-boven { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-bottom: 56px; }
@@ -293,6 +300,17 @@ dl.gegevens dd { margin: 0; }
 .watch-acties { display: flex; align-items: center; gap: 16px; }
 .watch-rij.is-gezien .watch-poster, .watch-rij.is-gezien .watch-titel { opacity: 0.55; }
 
+/* ---------- Laden (stap 7) ---------- */
+.skelet { background: var(--vlak); border-radius: var(--rond); animation: knipperen 1.4s ease-in-out infinite; }
+.skelet-regel { height: 14px; margin-top: 8px; }
+@keyframes knipperen { 50% { opacity: 0.45; } }
+/* Mensen die minder beweging willen (instelling in Windows/macOS) krijgen geen animatie */
+@media (prefers-reduced-motion: reduce) { .skelet { animation: none; } }
+
+/* Foutpagina's en 404 */
+.foutpagina { max-width: 640px; padding: 48px 0; }
+.foutcode { font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--accent); margin: 0 0 16px; }
+
 /* Alleen voor schermlezers */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -326,5 +344,6 @@ dl.gegevens dd { margin: 0; }
   .watch-rij { flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; }
   .watch-poster { flex-basis: 60px; }
   .watch-acties { width: 100%; justify-content: space-between; padding-left: 76px; }
-  .ai-lijst li { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 8px 16px; }
+  .ai-lijst li { gap: 14px; }
+  .ai-lijst .poster-wrap { flex-basis: 80px; }
 }

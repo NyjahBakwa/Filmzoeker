@@ -3,6 +3,7 @@ import Link from "next/link";
 import Poster from "@/components/Poster";
 import WatchlistKnop from "@/components/WatchlistKnop";
 import Foutmelding from "@/components/Foutmelding";
+import { LijstSkelet } from "@/components/Skelet";
 import { zoekMetAi, aiIngesteld } from "@/lib/ai";
 
 export const metadata = { title: "Zoeken met AI" };
@@ -178,11 +179,14 @@ async function AiResultaat({ vraag }) {
 
 function AiLaden({ vraag }) {
   return (
-    <div className="begrepen" aria-busy="true">
-      <p role="status" style={{ margin: 0 }}>
-        Ik zoek films die passen bij “{vraag}”…
-      </p>
-      <p className="klein grijs" style={{ margin: "4px 0 0" }}>Duurt meestal een paar seconden.</p>
+    <div aria-busy="true">
+      <div className="begrepen">
+        <p role="status" style={{ margin: 0 }}>
+          Ik zoek films die passen bij “{vraag}”…
+        </p>
+        <p className="klein grijs" style={{ margin: "4px 0 0" }}>Duurt meestal een paar seconden.</p>
+      </div>
+      <LijstSkelet aantal={5} />
     </div>
   );
 }

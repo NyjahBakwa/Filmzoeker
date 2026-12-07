@@ -1,4 +1,4 @@
-import Link from "next/link";
+import OpnieuwKnop from "./OpnieuwKnop";
 
 // Melding als het ophalen bij TMDB niet lukt.
 // soort is "geen-sleutel" (geen API-sleutel ingesteld) of "mislukt".
@@ -18,9 +18,10 @@ export default function Foutmelding({ soort }) {
   return (
     <div className="leeg" role="alert">
       <h2 style={{ marginBottom: 8 }}>Het ophalen van films is mislukt</h2>
-      <p style={{ margin: 0 }}>
-        Controleer je internet en <Link href="/">probeer het opnieuw</Link>.
+      <p className="grijs" style={{ margin: "0 0 16px" }}>
+        Misschien is je internet even weg, of heeft TMDB een storing. Probeer het zo nog eens.
       </p>
+      <OpnieuwKnop />
     </div>
   );
 }

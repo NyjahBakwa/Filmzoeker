@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Poster from "./Poster";
+import { LijstSkelet } from "./Skelet";
 import { useWatchlist, verwijder, wisselGezien } from "@/lib/watchlist";
 
 const datumOpmaak = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" });
@@ -14,7 +15,12 @@ export default function WatchlistOverzicht() {
 
   // Op de server (en heel even in de browser) weten we de lijst nog niet
   if (lijst === null) {
-    return <p role="status" className="grijs">Watchlist laden…</p>;
+    return (
+      <div aria-busy="true">
+        <p role="status" className="sr-only">Watchlist laden…</p>
+        <LijstSkelet aantal={3} />
+      </div>
+    );
   }
 
   if (lijst.length === 0) {
